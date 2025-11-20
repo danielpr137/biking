@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bike Survival 3D</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: #87CEEB;
+    }
+
+    #game-container {
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin: 0;
+    }
+
+    p {
+      font-size: 1.5rem;
+    }
+
+    /* Button Styles */
+    button {
+      font-size: 1.2rem;
+      padding: 10px 20px;
+      cursor: pointer;
+      background: #333;
+      color: white;
+      border: 2px solid white;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="game-container"></div>
+
+  <!-- HUD Layer: Always visible during gameplay -->
+  <div id="hud-layer" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
+    <div id="hud"
+      style="position: absolute; bottom: 20px; right: 20px; text-align: right; color: white; font-family: 'Courier New', Courier, monospace; text-shadow: 2px 2px 0 #000;">
+      <div id="speedometer" style="font-size: 2rem;">0 km/h</div>
+      <div id="distance" style="font-size: 1.5rem;">0 m</div>
+      <div id="best-distance" style="font-size: 1rem; color: #FFD700;">Best: 0 m</div>
+    </div>
+  </div>
+
+  <!-- Menu Layer: Start Screen / Game Over -->
+  <div id="menu-layer"
+    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; display: flex; justify-content: center; align-items: center; flex-direction: column; font-family: 'Courier New', Courier, monospace; color: white; text-shadow: 2px 2px 0 #000;">
+
+    <div id="start-screen" style="pointer-events: auto; text-align: center;">
+      <h1>Bike Survival 3D</h1>
+      <p>Controls:</p>
+      <ul style="text-align: left; display: inline-block;">
+        <li><b>W / S</b>: Throttle / Brake</li>
+        <li><b>A / D</b>: Lean Left / Right</li>
+        <li><b>Up / Down</b>: Lean Forward / Back</li>
+        <li><b>Mouse Drag</b>: Rotate Camera</li>
+        <li><b>R</b>: Restart</li>
+      </ul>
+      <br><br>
+      <button id="start-btn" onclick="game.startGame()">Start Game</button>
+      <br>
+      <button id="settings-btn" style="margin-top: 10px; background: #555;">Settings</button>
+    </div>
+
+    <div id="settings-screen" class="hidden"
+      style="pointer-events: auto; background: rgba(0,0,0,0.9); padding: 20px; border-radius: 10px; color: white; min-width: 300px;">
+      <h2>Sensitivity Settings</h2>
+
+      <div style="margin-bottom: 15px;">
+        <label>Throttle (W/S): <span id="val-throttle">20</span></label>
+        <input type="range" id="in-throttle" min="10" max="100" value="20" style="width: 100%;">
+      </div>
+
+      <div style="margin-bottom: 15px;">
+        <label>Lean L/R (A/D): <span id="val-roll">500</span></label>
+        <input type="range" id="in-roll" min="100" max="2000" value="500" style="width: 100%;">
+      </div>
+
+      <div style="margin-bottom: 15px;">
+        <label>Lean F/B (Up/Down): <span id="val-pitch">1500</span></label>
+        <input type="range" id="in-pitch" min="500" max="5000" value="1500" style="width: 100%;">
+      </div>
+
+      <button id="close-settings-btn">Close</button>
+    </div>
+
+    <div id="game-over-screen" class="hidden" style="pointer-events: auto;">
+      <h1>Game Over</h1>
+      <p>Press <b>R</b> to Restart</p>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
